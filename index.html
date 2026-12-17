@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invasores · Juego de naves</title>
+    <meta name="description" content="Juego de naves espaciales hecho con HTML, CSS y JavaScript (canvas). Juega en el navegador, también en el móvil.">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+    <main class="juego">
+        <header class="juego__cabecera">
+            <h1>INVASORES</h1>
+            <div class="juego__botones">
+                <button id="btn-pausa" class="icono" aria-label="Pausa" title="Pausa (P)">⏸</button>
+                <button id="btn-sonido" class="icono" aria-label="Sonido" title="Sonido (M)">🔊</button>
+            </div>
+        </header>
+
+        <div class="pantalla">
+            <canvas id="lienzo" aria-label="Juego Invasores">
+                Tu navegador no soporta canvas.
+            </canvas>
+        </div>
+
+        <!-- Controles táctiles: solo se muestran en pantallas sin ratón -->
+        <div class="tactil" aria-hidden="true">
+            <button data-accion="izq">◀</button>
+            <button data-accion="disparo" class="tactil__disparo">DISPARO</button>
+            <button data-accion="der">▶</button>
+        </div>
+
+        <section class="ayuda">
+            <h2>Cómo jugar</h2>
+            <ul>
+                <li><kbd>←</kbd> <kbd>→</kbd> o <kbd>A</kbd> <kbd>D</kbd> para moverte</li>
+                <li><kbd>Espacio</kbd> para disparar</li>
+                <li><kbd>P</kbd> pausa · <kbd>M</kbd> sonido · <kbd>Intro</kbd> empezar</li>
+                <li>Recoge las cápsulas: <b class="c-triple">3×</b> disparo triple,
+                    <b class="c-escudo">E</b> escudo, <b class="c-vida">♥</b> vida extra</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="js/sonido.js"></script>
+    <script src="js/juego.js"></script>
+</body>
+
+</html>
