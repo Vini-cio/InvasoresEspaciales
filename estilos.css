@@ -1,14 +1,160 @@
+/* Página del juego: el lienzo se adapta al ancho y al alto disponibles manteniendo la proporción 640×720. */
+
+:root {
+    --fondo: #05060f;
+    --borde: #1e2240;
+    --texto: #c7cbe6;
+    --acento: #22d3ee;
+    --acento-2: #f472b6;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
 body {
-    width: 600px;
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 50% -10%, #1b1f4a 0%, transparent 60%),
+        var(--fondo);
+    color: var(--texto);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.juego {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .8rem;
+    max-width: 680px;
     margin: 0 auto;
+    padding: .8rem;
+}
+
+.juego__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 640px;
 }
 
 h1 {
-    text-align: center;
+    margin: 0;
+    font-size: 1.4rem;
+    letter-spacing: .3em;
+    background: linear-gradient(90deg, var(--acento), var(--acento-2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
-#miCanvas {
-    border: groove 2px red;
-    background: black;
-    box-shadow: 10px 10px 10px #888888;
+.juego__botones { display: flex; gap: .4rem; }
+
+.icono {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    background: #0d1024;
+    color: var(--texto);
+    font-size: 1rem;
+    cursor: pointer;
 }
+
+.icono:hover { border-color: var(--acento); }
+.icono:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+/* El lienzo: tan ancho como quepa, sin pasar de 640px ni de la altura de la ventana. */
+.pantalla {
+    width: min(100%, 640px, calc((100dvh - 9rem) * 640 / 720));
+    aspect-ratio: 640 / 720;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px #000,
+        0 0 40px #22d3ee1f,
+        0 20px 60px #000a;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+/* ---------- Controles táctiles ---------- */
+
+.tactil {
+    display: none;
+    gap: .6rem;
+    width: 100%;
+    max-width: 640px;
+}
+
+.tactil button {
+    flex: 1;
+    height: 64px;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    background: #0d1024;
+    color: var(--texto);
+    font: inherit;
+    font-size: 1.4rem;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+}
+
+.tactil .tactil__disparo {
+    flex: 1.6;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--acento);
+    border-color: color-mix(in srgb, var(--acento) 50%, var(--borde));
+}
+
+.tactil button:active { background: #1a1f45; }
+
+@media (hover: none) and (pointer: coarse) {
+    .tactil { display: flex; }
+    .ayuda { display: none; }
+    .pantalla { width: min(100%, 640px, calc((100dvh - 13rem) * 640 / 720)); }
+}
+
+/* ---------- Ayuda ---------- */
+
+.ayuda {
+    width: 100%;
+    max-width: 640px;
+    font-size: .85rem;
+}
+
+.ayuda h2 {
+    margin: .2rem 0 .4rem;
+    font-size: .9rem;
+    color: #fff;
+}
+
+.ayuda ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    line-height: 1.9;
+}
+
+kbd {
+    padding: .05rem .4rem;
+    border: 1px solid var(--borde);
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    background: #0d1024;
+    font: inherit;
+    font-size: .8rem;
+}
+
+.c-triple { color: #22d3ee; }
+.c-escudo { color: #a78bfa; }
+.c-vida { color: #f472b6; }
